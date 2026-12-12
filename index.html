@@ -472,11 +472,15 @@ const H = 2.5, T = 0.12, STUB = 0.14;
 /* room footprint: indoor floor RX0..RX1 x RZ0..RZ1 = 5.6 m x 5.0 m = 28 m² (bathroom in the back-left corner), glass door at GX, balcony rail at RAILX */
 const RX0 = -3, RX1 = 2.6, RZ0 = -2, RZ1 = 3, GX = 2.63, RAILX = 3.8, RCX = (RX0 - .12 + RAILX + .05) / 2, RCZ = (RZ0 + RZ1) / 2;
 /* ===== ห้องเพื่อน: วาง firebaseConfig จาก Firebase console ตรงนี้ (เช่น { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." }) ปล่อยเป็น null ถ้ายังไม่ใช้ ===== */
-const FIREBASE_CONFIG = null;
-const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
-  del(k) { try { localStorage.removeItem(k); } catch {} }
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyD6G-kggzYQ3YT79O7i_nfalOrV8r2fe7A",
+  authDomain: "roomtoroom-1888e.firebaseapp.com",
+  projectId: "roomtoroom-1888e",
+  storageBucket: "roomtoroom-1888e.firebasestorage.app",
+  messagingSenderId: "326466918677",
+  appId: "1:326466918677:web:d88e572df2e55fbfcdf11c",
+  measurementId: "G-6SSDWN7R8P"
 };
 function rng(seed) { let s = (seed | 0) || 7; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; }
 function hex2rgb(h) { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
